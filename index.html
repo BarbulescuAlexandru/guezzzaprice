@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -201,7 +201,7 @@
       <div id="host-settings" class="hidden" style="margin-top:14px; border-top:1px solid #334155; padding-top:10px;">
         <div class="row">
           <div>
-            <label for="setting-rounds"># Runde</label>
+            <label for="setting-rounds"># Rounds</label>
             <input id="setting-rounds" type="number" min="1" max="100" value="5" />
           </div>
           <div>
@@ -211,21 +211,21 @@
         </div>
 
         <div class="cats-grid" style="margin-top:10px;">
-          <label class="check-pill"><input type="checkbox" id="setting-infinite" /> ∞ Runde infinite</label>
+          <label class="check-pill"><input type="checkbox" id="setting-infinite" /> ∞ Infinite rounds</label>
           <label class="check-pill"><input type="checkbox" id="setting-flash" /> ⚡ Flash (5 sec)</label>
         </div>
 
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
-          <span style="font-size:0.85rem; color:#cbd5e1;">Categorii</span>
-          <button id="btn-select-all" type="button" class="btn-secondary btn-sm">Bifează toate</button>
+          <span style="font-size:0.85rem; color:#cbd5e1;">Categories</span>
+          <button id="btn-select-all" type="button" class="btn-secondary btn-sm">Toggle all</button>
         </div>
         <div class="cats-grid" id="categories-box">
-          <label class="check-pill"><input type="checkbox" class="cat-cb" value="casnice" checked /> Casnice</label>
+          <label class="check-pill"><input type="checkbox" class="cat-cb" value="casnice" checked /> Appliances</label>
           <label class="check-pill"><input type="checkbox" class="cat-cb" value="tech" checked /> Tech / Gaming</label>
-          <label class="check-pill"><input type="checkbox" class="cat-cb" value="chiloti" checked /> Chiloți</label>
-          <label class="check-pill"><input type="checkbox" class="cat-cb" value="sosete" checked /> Șosete</label>
-          <label class="check-pill"><input type="checkbox" class="cat-cb" value="lux" checked /> Lux (Farfetch)</label>
-          <label class="check-pill"><input type="checkbox" class="cat-cb" value="chirii_cluj" checked /> Chirii Cluj</label>
+          <label class="check-pill"><input type="checkbox" class="cat-cb" value="chiloti" checked /> Underwear</label>
+          <label class="check-pill"><input type="checkbox" class="cat-cb" value="sosete" checked /> Socks</label>
+          <label class="check-pill"><input type="checkbox" class="cat-cb" value="lux" checked /> Luxury (Farfetch)</label>
+          <label class="check-pill"><input type="checkbox" class="cat-cb" value="chirii_cluj" checked /> Cluj Rentals</label>
         </div>
 
         <button id="btn-start-game" class="btn-success" style="margin-top:14px;">Start Game</button>
@@ -277,7 +277,7 @@
       <h2 style="text-align:center; margin-bottom:12px;">🏆 Final Leaderboard</h2>
       <ul id="final-leaderboard" class="player-list"></ul>
       <div class="row" style="margin-top:8px;">
-        <button id="btn-replay" class="btn-success hidden">Replay (aceiași jucători)</button>
+        <button id="btn-replay" class="btn-success hidden">Replay (same players)</button>
         <button id="btn-play-again" class="btn-secondary">Back to Menu</button>
       </div>
     </div>
@@ -300,43 +300,11 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    // Fix pentru imagini sparte
+    // Fallback for broken images
     document.getElementById("product-img").onerror = function () {
       this.onerror = null;
-      this.src = "https://placehold.co/400x300/1e293b/38bdf8?text=Imagine+Indisponibila";
+      this.src = "https://placehold.co/400x300/1e293b/38bdf8?text=Image+Unavailable";
     };
-
-    // Produse built-in pentru categoriile noi
-    const EXTRA_PRODUCTS = [
-      // CHILOTI
-      { category: "chiloti", title: "Set 3 perechi boxeri barbati Calvin Klein Cotton Stretch, Negru/Alb/Gri", price: 210, image: "https://placehold.co/400x300/ffffff/0f172a?text=Calvin+Klein+Boxeri+3x" },
-      { category: "chiloti", title: "Boxeri barbati Tommy Hilfiger Essentials, Bumbac, Bleumarin", price: 145, image: "https://placehold.co/400x300/ffffff/0f172a?text=Tommy+Hilfiger+Boxeri" },
-      { category: "chiloti", title: "Set 5 perechi chiloti dama bumbac H&M Basics, Multicolor", price: 65, image: "https://placehold.co/400x300/ffffff/0f172a?text=HM+Chiloti+5x" },
-      { category: "chiloti", title: "Chiloti sport barbati Nike Dri-FIT Micro, Negru", price: 115, image: "https://placehold.co/400x300/ffffff/0f172a?text=Nike+Dri-FIT" },
-      { category: "chiloti", title: "Chiloti de lux Versace Greca Border, Matase/Elastan, Negru cu Auriu", price: 320, image: "https://placehold.co/400x300/ffffff/0f172a?text=Versace+Greca" },
-
-      // SOSETE
-      { category: "sosete", title: "Set 6 perechi sosete Nike Everyday Cushion Crew, Alb", price: 110, image: "https://placehold.co/400x300/ffffff/0f172a?text=Nike+Sosete+6x" },
-      { category: "sosete", title: "Sosete lungi Happy Socks Big Dot, Colorate", price: 55, image: "https://placehold.co/400x300/ffffff/0f172a?text=Happy+Socks" },
-      { category: "sosete", title: "Set 3 perechi sosete Adidas Originals Solid Crew, Negru", price: 75, image: "https://placehold.co/400x300/ffffff/0f172a?text=Adidas+Sosete+3x" },
-      { category: "sosete", title: "Sosete scurte de lana merinos Smartwool Run, Gri", price: 95, image: "https://placehold.co/400x300/ffffff/0f172a?text=Smartwool+Merinos" },
-      { category: "sosete", title: "Sosete de lux Gucci GG Cotton Blend, Bej/Maro", price: 1150, image: "https://placehold.co/400x300/ffffff/0f172a?text=Gucci+GG+Sosete" },
-
-      // LUX (Farfetch style)
-      { category: "lux", title: "[FARFETCH] Balenciaga Runner Sneakers, efect uzat, Multicolor", price: 5850, image: "https://placehold.co/400x300/0f172a/facc15?text=Balenciaga+Runner" },
-      { category: "lux", title: "[FARFETCH] Geanta Hermes Birkin 25 Togo Leather (resale luxury)", price: 125000, image: "https://placehold.co/400x300/0f172a/facc15?text=Hermes+Birkin+25" },
-      { category: "lux", title: "[FARFETCH] Hanorac Chrome Hearts Cemetery Cross, Negru", price: 9200, image: "https://placehold.co/400x300/0f172a/facc15?text=Chrome+Hearts+Hoodie" },
-      { category: "lux", title: "[FARFETCH] Geaca Moncler Maya Short Down Jacket, Negru lucios", price: 8400, image: "https://placehold.co/400x300/0f172a/facc15?text=Moncler+Maya" },
-      { category: "lux", title: "[FARFETCH] Tricou simplu Rick Owens Basic Level, Bumbac, Alb", price: 2150, image: "https://placehold.co/400x300/0f172a/facc15?text=Rick+Owens+T-Shirt" },
-      { category: "lux", title: "[FARFETCH] Geanta Bottega Veneta Jodie Mini Intrecciato", price: 13800, image: "https://placehold.co/400x300/0f172a/facc15?text=Bottega+Veneta+Jodie" },
-
-      // CHIRII CLUJ (OLX style - RON/luna)
-      { category: "chirii_cluj", title: "[CHIRIE CLUJ] Garsoniera 26 mp, Manastur, mobilata modest, etaj 4/4 (RON/luna)", price: 1850, image: "https://placehold.co/400x300/1e293b/22c55e?text=Cluj+Manastur+26mp" },
-      { category: "chirii_cluj", title: "[CHIRIE CLUJ] Apartament 2 camere, 52 mp, Marasti langa Iulius Mall (RON/luna)", price: 2950, image: "https://placehold.co/400x300/1e293b/22c55e?text=Cluj+Marasti+52mp" },
-      { category: "chirii_cluj", title: "[CHIRIE CLUJ] Apartament 1 camera, 35 mp, Gheorgheni, parcare inclusa (RON/luna)", price: 2450, image: "https://placehold.co/400x300/1e293b/22c55e?text=Cluj+Gheorgheni+35mp" },
-      { category: "chirii_cluj", title: "[CHIRIE CLUJ] Penthouse 3 camere, 95 mp, Central / Zorilor, terasa (RON/luna)", price: 5500, image: "https://placehold.co/400x300/1e293b/22c55e?text=Cluj+Penthouse+95mp" },
-      { category: "chirii_cluj", title: "[CHIRIE CLUJ] Camera intr-un apartament de 3 camere, Buna Ziua (RON/luna)", price: 1450, image: "https://placehold.co/400x300/1e293b/22c55e?text=Cluj+Camera+Buna+Ziua" }
-    ];
 
     function detectCategory(item) {
       if (item.category) return item.category;
@@ -422,7 +390,7 @@
     async function loadAllProducts(selectedCats) {
       let dbItems = [];
       try {
-        // Cauta in /products, sau direct in radacina daca au fost importate acolo
+        // Look under /products, or root if imported directly there
         let snap = await get(ref(db, "products"));
         if (!snap.exists()) snap = await get(ref(db, "/"));
         if (snap.exists()) {
@@ -436,8 +404,8 @@
         console.warn("Firebase products load warning:", e);
       }
 
-      const pool = [...dbItems, ...EXTRA_PRODUCTS].filter(p => selectedCats.includes(p.category));
-      return pool.length > 0 ? shuffle(pool) : shuffle(EXTRA_PRODUCTS);
+      const pool = dbItems.filter(p => selectedCats.includes(p.category));
+      return pool.length > 0 ? shuffle(pool) : shuffle(dbItems);
     }
 
     document.getElementById("btn-copy-link").onclick = async () => {
@@ -648,7 +616,7 @@
 
     document.getElementById("btn-start-game").onclick = async () => {
       const selectedCats = [...document.querySelectorAll(".cat-cb:checked")].map(cb => cb.value);
-      if (selectedCats.length === 0) { alert("Alege măcar o categorie!"); return; }
+      if (selectedCats.length === 0) { alert("Please select at least one category!"); return; }
 
       const infinite = document.getElementById("setting-infinite").checked;
       const flash = document.getElementById("setting-flash").checked;
@@ -718,7 +686,7 @@
       await update(ref(db, `rooms/${roomCode}`), { status: "ended", roundEndsAt: 0 });
     };
 
-    // REPLAY cu aceiași oameni (îi întoarce pe toți în lobby cu scor 0)
+    // REPLAY with same players (returns everyone to lobby with score 0)
     document.getElementById("btn-replay").onclick = async () => {
       const updates = { status: "lobby", round: 0, revealed: false, roundEndsAt: 0 };
       Object.keys(currentRoomData.players || {}).forEach(pid => {
