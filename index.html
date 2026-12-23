@@ -1,15 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>GuezzZaPrice</title>
   <style>
-/* Înainte (greșit): */
-- { box-sizing: border-box; margin: 0; padding: 0; }
-
-/* După (corect): */
-* { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: #0f172a;
@@ -21,23 +17,23 @@
     }
     .app {
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
     .card {
       background: #1e293b;
       border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
     }
-    h1 { text-align: center; font-size: 1.8rem; color: #38bdf8; margin-bottom: 4px; }
-    .subtitle { text-align: center; font-size: 0.9rem; color: #94a3b8; margin-bottom: 8px; }
+    h1 { text-align: center; font-size: 1.8rem; color: #38bdf8; margin-bottom: 2px; }
+    .subtitle { text-align: center; font-size: 0.9rem; color: #94a3b8; margin-bottom: 6px; }
     label { display: block; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 6px; margin-top: 12px; }
-    input {
+    input[type="text"], input[type="number"] {
       width: 100%;
-      padding: 14px;
+      padding: 12px 14px;
       border-radius: 10px;
       border: 1px solid #334155;
       background: #0f172a;
@@ -48,22 +44,31 @@
     input:focus { border-color: #38bdf8; }
     button {
       width: 100%;
-      padding: 14px;
+      padding: 12px 14px;
       border-radius: 10px;
       border: none;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 12px;
-      transition: transform 0.1s;
+      margin-top: 10px;
+      transition: transform 0.1s, opacity 0.15s;
     }
     button:active { transform: scale(0.98); }
     .btn-primary { background: #38bdf8; color: #0f172a; }
     .btn-secondary { background: #334155; color: #f8fafc; }
     .btn-success { background: #22c55e; color: #0f172a; }
+    .btn-danger { background: #ef4444; color: #fff; }
+    .btn-sm { width: auto; padding: 6px 12px; font-size: 0.82rem; margin-top: 0; }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
     .hidden { display: none !important; }
 
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
     .room-badge {
       display: flex;
       justify-content: space-between;
@@ -72,16 +77,62 @@
       padding: 10px 14px;
       border-radius: 10px;
       font-weight: 600;
+      gap: 8px;
     }
-    .room-code { color: #38bdf8; letter-spacing: 2px; font-size: 1.2rem; }
-    .player-list { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .room-code { color: #38bdf8; letter-spacing: 2px; font-size: 1.15rem; }
+    .timer-pill {
+      background: #0f172a;
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .timer-pill.urgent { border-color: #ef4444; color: #ef4444; animation: pulse 0.6s infinite alternate; }
+    @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+    .cat-tag {
+      display: inline-block;
+      background: #334155;
+      color: #38bdf8;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-top: 8px;
+      letter-spacing: 0.5px;
+    }
+    .cats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .check-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0f172a;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: 1px solid #334155;
+      margin-top: 0;
+    }
+    .check-pill input { width: auto; accent-color: #38bdf8; }
+
+    .player-list { list-style: none; margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
     .player-item {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       background: #0f172a;
-      padding: 10px 14px;
+      padding: 8px 12px;
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
     .product-img {
       width: 100%;
@@ -90,17 +141,17 @@
       background: #fff;
       border-radius: 12px;
       padding: 8px;
-      margin: 12px 0;
+      margin: 10px 0 6px;
     }
-    .product-title { font-size: 1.05rem; font-weight: 600; line-height: 1.4; }
+    .product-title { font-size: 1rem; font-weight: 600; line-height: 1.4; margin-bottom: 6px; }
     .real-price {
       text-align: center;
-      font-size: 2rem;
+      font-size: 1.9rem;
       font-weight: 800;
       color: #22c55e;
-      margin: 12px 0;
+      margin: 10px 0;
     }
-    .status { text-align: center; color: #94a3b8; font-size: 0.9rem; margin-top: 8px; }
+    .status { text-align: center; color: #94a3b8; font-size: 0.88rem; margin-top: 8px; }
     .error-msg {
       background: #450a0a;
       border: 1px solid #ef4444;
@@ -110,6 +161,8 @@
       font-size: 0.85rem;
       margin-top: 12px;
     }
+    .row { display: flex; gap: 8px; }
+    .row > * { flex: 1; }
   </style>
 </head>
 <body>
@@ -135,24 +188,62 @@
 
     <!-- LOBBY -->
     <div id="screen-lobby" class="card hidden">
-      <div class="room-badge">
-        <span>Room Code</span>
-        <span id="display-room-code" class="room-code">----</span>
+      <div class="top-bar">
+        <button id="btn-back-lobby" class="btn-secondary btn-sm">← Back</button>
+        <span class="room-code" id="display-room-code">----</span>
+        <button id="btn-copy-link" class="btn-primary btn-sm">Copy Link</button>
       </div>
-      <button id="btn-copy-link" class="btn-secondary">Copy Invite Link</button>
+
+      <h3 style="font-size:0.9rem; color:#94a3b8; margin-top:6px;">Players</h3>
       <ul id="lobby-players" class="player-list"></ul>
-      <button id="btn-start-game" class="btn-success hidden">Start Game</button>
+
+      <!-- HOST SETTINGS -->
+      <div id="host-settings" class="hidden" style="margin-top:14px; border-top:1px solid #334155; padding-top:10px;">
+        <div class="row">
+          <div>
+            <label for="setting-rounds"># Runde</label>
+            <input id="setting-rounds" type="number" min="1" max="100" value="5" />
+          </div>
+          <div>
+            <label for="setting-timer">Timer (sec)</label>
+            <input id="setting-timer" type="number" min="5" max="120" value="20" />
+          </div>
+        </div>
+
+        <div class="cats-grid" style="margin-top:10px;">
+          <label class="check-pill"><input type="checkbox" id="setting-infinite" /> ∞ Runde infinite</label>
+          <label class="check-pill"><input type="checkbox" id="setting-flash" /> ⚡ Flash (5 sec)</label>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+          <span style="font-size:0.85rem; color:#cbd5e1;">Categorii</span>
+          <button id="btn-select-all" type="button" class="btn-secondary btn-sm">Bifează toate</button>
+        </div>
+        <div class="cats-grid" id="categories-box">
+          <label class="check-pill"><input type="checkbox" class="cat-cb" value="casnice" checked /> Casnice</label>
+          <label class="check-pill"><input type="checkbox" class="cat-cb" value="tech" checked /> Tech / Gaming</label>
+          <label class="check-pill"><input type="checkbox" class="cat-cb" value="chiloti" checked /> Chiloți</label>
+          <label class="check-pill"><input type="checkbox" class="cat-cb" value="sosete" checked /> Șosete</label>
+          <label class="check-pill"><input type="checkbox" class="cat-cb" value="lux" checked /> Lux (Farfetch)</label>
+          <label class="check-pill"><input type="checkbox" class="cat-cb" value="chirii_cluj" checked /> Chirii Cluj</label>
+        </div>
+
+        <button id="btn-start-game" class="btn-success" style="margin-top:14px;">Start Game</button>
+      </div>
+
       <p id="lobby-wait-msg" class="status hidden">Waiting for host...</p>
     </div>
 
     <!-- GAME -->
     <div id="screen-game" class="card hidden">
-      <div class="room-badge">
-        <span id="round-info">Round 1 / 5</span>
-        <span id="room-code-mini" class="room-code">----</span>
+      <div class="top-bar">
+        <button id="btn-back-game" class="btn-secondary btn-sm">← Back</button>
+        <span id="round-info" style="font-weight:700;">Round 1 / 5</span>
+        <span id="timer-display" class="timer-pill">20s</span>
       </div>
 
-      <img id="product-img" class="product-img" src="" alt="Product" />
+      <span id="product-cat" class="cat-tag">casnice</span>
+      <img id="product-img" class="product-img" referrerpolicy="no-referrer" src="" alt="Product" />
       <p id="product-title" class="product-title"></p>
 
       <div id="guess-box">
@@ -165,21 +256,36 @@
       <div id="reveal-box" class="hidden">
         <div class="real-price" id="real-price-text">0 RON</div>
         <ul id="round-results" class="player-list"></ul>
-        <button id="btn-next-round" class="btn-success hidden">Next Round</button>
+        <div class="row">
+          <button id="btn-next-round" class="btn-success hidden">Next Round</button>
+          <button id="btn-end-now" class="btn-danger hidden">Stop Game</button>
+        </div>
       </div>
+    </div>
+
+    <!-- ALWAYS-VISIBLE LEADERBOARD IN GAME -->
+    <div id="live-leaderboard-card" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:0.95rem; color:#38bdf8;">🏆 Live Leaderboard</h3>
+        <span id="room-code-mini" class="room-code" style="font-size:0.9rem;">----</span>
+      </div>
+      <ul id="live-leaderboard" class="player-list"></ul>
     </div>
 
     <!-- END -->
     <div id="screen-end" class="card hidden">
-      <h2 style="text-align:center; margin-bottom:12px;">Leaderboard</h2>
+      <h2 style="text-align:center; margin-bottom:12px;">🏆 Final Leaderboard</h2>
       <ul id="final-leaderboard" class="player-list"></ul>
-      <button id="btn-play-again" class="btn-primary">Back to Menu</button>
+      <div class="row" style="margin-top:8px;">
+        <button id="btn-replay" class="btn-success hidden">Replay (aceiași jucători)</button>
+        <button id="btn-play-again" class="btn-secondary">Back to Menu</button>
+      </div>
     </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, get, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, set, get, update, onValue, off } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCugut1mKPBwCVjEoNQ2SlTAMMBHtbd1CU",
@@ -194,25 +300,62 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    const FALLBACK_PRODUCTS = [
-      { title: "Philips Series 2200 Automatic Espresso Machine, 15 bar, Black", price: 1499, image: "https://via.placeholder.com/400x300/ffffff/0f172a?text=Philips+Espresso" },
-      { title: "Apple AirPods Pro (2nd Generation)", price: 1149, image: "https://via.placeholder.com/400x300/ffffff/0f172a?text=AirPods+Pro+2" },
-      { title: "Ninja Air Fryer MAX, 5.2L", price: 699, image: "https://via.placeholder.com/400x300/ffffff/0f172a?text=Ninja+Air+Fryer" },
-      { title: "Ergonomic Gaming Chair, Black/Red", price: 549, image: "https://via.placeholder.com/400x300/ffffff/0f172a?text=Gaming+Chair" },
-      { title: "Logitech G502 HERO Gaming Mouse, 25,600 DPI", price: 229, image: "https://via.placeholder.com/400x300/ffffff/0f172a?text=Logitech+G502" }
+    // Fix pentru imagini sparte
+    document.getElementById("product-img").onerror = function () {
+      this.onerror = null;
+      this.src = "https://placehold.co/400x300/1e293b/38bdf8?text=Imagine+Indisponibila";
+    };
+
+    // Produse built-in pentru categoriile noi
+    const EXTRA_PRODUCTS = [
+      // CHILOTI
+      { category: "chiloti", title: "Set 3 perechi boxeri barbati Calvin Klein Cotton Stretch, Negru/Alb/Gri", price: 210, image: "https://placehold.co/400x300/ffffff/0f172a?text=Calvin+Klein+Boxeri+3x" },
+      { category: "chiloti", title: "Boxeri barbati Tommy Hilfiger Essentials, Bumbac, Bleumarin", price: 145, image: "https://placehold.co/400x300/ffffff/0f172a?text=Tommy+Hilfiger+Boxeri" },
+      { category: "chiloti", title: "Set 5 perechi chiloti dama bumbac H&M Basics, Multicolor", price: 65, image: "https://placehold.co/400x300/ffffff/0f172a?text=HM+Chiloti+5x" },
+      { category: "chiloti", title: "Chiloti sport barbati Nike Dri-FIT Micro, Negru", price: 115, image: "https://placehold.co/400x300/ffffff/0f172a?text=Nike+Dri-FIT" },
+      { category: "chiloti", title: "Chiloti de lux Versace Greca Border, Matase/Elastan, Negru cu Auriu", price: 320, image: "https://placehold.co/400x300/ffffff/0f172a?text=Versace+Greca" },
+
+      // SOSETE
+      { category: "sosete", title: "Set 6 perechi sosete Nike Everyday Cushion Crew, Alb", price: 110, image: "https://placehold.co/400x300/ffffff/0f172a?text=Nike+Sosete+6x" },
+      { category: "sosete", title: "Sosete lungi Happy Socks Big Dot, Colorate", price: 55, image: "https://placehold.co/400x300/ffffff/0f172a?text=Happy+Socks" },
+      { category: "sosete", title: "Set 3 perechi sosete Adidas Originals Solid Crew, Negru", price: 75, image: "https://placehold.co/400x300/ffffff/0f172a?text=Adidas+Sosete+3x" },
+      { category: "sosete", title: "Sosete scurte de lana merinos Smartwool Run, Gri", price: 95, image: "https://placehold.co/400x300/ffffff/0f172a?text=Smartwool+Merinos" },
+      { category: "sosete", title: "Sosete de lux Gucci GG Cotton Blend, Bej/Maro", price: 1150, image: "https://placehold.co/400x300/ffffff/0f172a?text=Gucci+GG+Sosete" },
+
+      // LUX (Farfetch style)
+      { category: "lux", title: "[FARFETCH] Balenciaga Runner Sneakers, efect uzat, Multicolor", price: 5850, image: "https://placehold.co/400x300/0f172a/facc15?text=Balenciaga+Runner" },
+      { category: "lux", title: "[FARFETCH] Geanta Hermes Birkin 25 Togo Leather (resale luxury)", price: 125000, image: "https://placehold.co/400x300/0f172a/facc15?text=Hermes+Birkin+25" },
+      { category: "lux", title: "[FARFETCH] Hanorac Chrome Hearts Cemetery Cross, Negru", price: 9200, image: "https://placehold.co/400x300/0f172a/facc15?text=Chrome+Hearts+Hoodie" },
+      { category: "lux", title: "[FARFETCH] Geaca Moncler Maya Short Down Jacket, Negru lucios", price: 8400, image: "https://placehold.co/400x300/0f172a/facc15?text=Moncler+Maya" },
+      { category: "lux", title: "[FARFETCH] Tricou simplu Rick Owens Basic Level, Bumbac, Alb", price: 2150, image: "https://placehold.co/400x300/0f172a/facc15?text=Rick+Owens+T-Shirt" },
+      { category: "lux", title: "[FARFETCH] Geanta Bottega Veneta Jodie Mini Intrecciato", price: 13800, image: "https://placehold.co/400x300/0f172a/facc15?text=Bottega+Veneta+Jodie" },
+
+      // CHIRII CLUJ (OLX style - RON/luna)
+      { category: "chirii_cluj", title: "[CHIRIE CLUJ] Garsoniera 26 mp, Manastur, mobilata modest, etaj 4/4 (RON/luna)", price: 1850, image: "https://placehold.co/400x300/1e293b/22c55e?text=Cluj+Manastur+26mp" },
+      { category: "chirii_cluj", title: "[CHIRIE CLUJ] Apartament 2 camere, 52 mp, Marasti langa Iulius Mall (RON/luna)", price: 2950, image: "https://placehold.co/400x300/1e293b/22c55e?text=Cluj+Marasti+52mp" },
+      { category: "chirii_cluj", title: "[CHIRIE CLUJ] Apartament 1 camera, 35 mp, Gheorgheni, parcare inclusa (RON/luna)", price: 2450, image: "https://placehold.co/400x300/1e293b/22c55e?text=Cluj+Gheorgheni+35mp" },
+      { category: "chirii_cluj", title: "[CHIRIE CLUJ] Penthouse 3 camere, 95 mp, Central / Zorilor, terasa (RON/luna)", price: 5500, image: "https://placehold.co/400x300/1e293b/22c55e?text=Cluj+Penthouse+95mp" },
+      { category: "chirii_cluj", title: "[CHIRIE CLUJ] Camera intr-un apartament de 3 camere, Buna Ziua (RON/luna)", price: 1450, image: "https://placehold.co/400x300/1e293b/22c55e?text=Cluj+Camera+Buna+Ziua" }
     ];
 
-    // Auto-fill room code from ?room=XXXX invite link
-    const urlRoom = new URLSearchParams(window.location.search).get("room");
-    if (urlRoom) {
-      document.getElementById("room-input").value = urlRoom.toUpperCase().slice(0, 4);
+    function detectCategory(item) {
+      if (item.category) return item.category;
+      const t = (item.title || "").toLowerCase();
+      if (t.includes("casti") || t.includes("scaun gaming") || t.includes("mouse") || t.includes("airpods")) return "tech";
+      return "casnice";
     }
+
+    const urlRoom = new URLSearchParams(window.location.search).get("room");
+    if (urlRoom) document.getElementById("room-input").value = urlRoom.toUpperCase().slice(0, 4);
 
     let roomCode = null;
     let playerId = "p_" + Math.random().toString(36).substring(2, 9);
     let playerName = "";
     let isHost = false;
     let currentRoomData = null;
+    let timerInterval = null;
+    let autoRevealing = false;
+    let activeRoomRef = null;
 
     const screens = {
       home: document.getElementById("screen-home"),
@@ -220,14 +363,44 @@
       game: document.getElementById("screen-game"),
       end: document.getElementById("screen-end")
     };
+    const liveLbCard = document.getElementById("live-leaderboard-card");
 
     const errorBox = document.getElementById("error-box");
     function showError(msg) { errorBox.textContent = msg; errorBox.classList.remove("hidden"); }
     function clearError() { errorBox.classList.add("hidden"); }
+
     function showScreen(name) {
       Object.values(screens).forEach(s => s.classList.add("hidden"));
       screens[name].classList.remove("hidden");
+      liveLbCard.classList.toggle("hidden", name !== "game");
     }
+
+    function stopTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    }
+
+    function goBackToMenu() {
+      stopTimer();
+      if (activeRoomRef) { off(activeRoomRef); activeRoomRef = null; }
+      roomCode = null;
+      isHost = false;
+      currentRoomData = null;
+      showScreen("home");
+    }
+
+    document.getElementById("btn-back-lobby").onclick = goBackToMenu;
+    document.getElementById("btn-back-game").onclick = goBackToMenu;
+    document.getElementById("btn-play-again").onclick = goBackToMenu;
+
+    document.getElementById("btn-select-all").onclick = () => {
+      const cbs = [...document.querySelectorAll(".cat-cb")];
+      const allChecked = cbs.every(cb => cb.checked);
+      cbs.forEach(cb => cb.checked = !allChecked);
+    };
+
+    document.getElementById("setting-flash").onchange = (e) => {
+      if (e.target.checked) document.getElementById("setting-timer").value = 5;
+    };
 
     function genCode() {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ";
@@ -242,23 +415,29 @@
       return name;
     }
 
-    function pickRandom(arr, count = 5) {
-      const shuffled = [...arr].sort(() => Math.random() - 0.5);
-      return shuffled.slice(0, Math.min(count, shuffled.length));
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
     }
 
-    async function loadProducts() {
+    async function loadAllProducts(selectedCats) {
+      let dbItems = [];
       try {
-       const snap = await get(ref(db, "/"));
+        // Cauta in /products, sau direct in radacina daca au fost importate acolo
+        let snap = await get(ref(db, "products"));
+        if (!snap.exists()) snap = await get(ref(db, "/"));
         if (snap.exists()) {
           const val = snap.val();
-          const list = Array.isArray(val) ? val.filter(Boolean) : Object.values(val);
-          if (list.length > 0) return pickRandom(list, 5);
+          const raw = Array.isArray(val) ? val : Object.values(val);
+          dbItems = raw
+            .filter(x => x && typeof x === "object" && x.title && x.price !== undefined)
+            .map(x => ({ ...x, category: detectCategory(x) }));
         }
       } catch (e) {
-        console.warn("Using fallback products:", e);
+        console.warn("Firebase products load warning:", e);
       }
-      return pickRandom(FALLBACK_PRODUCTS, 5);
+
+      const pool = [...dbItems, ...EXTRA_PRODUCTS].filter(p => selectedCats.includes(p.category));
+      return pool.length > 0 ? shuffle(pool) : shuffle(EXTRA_PRODUCTS);
     }
 
     document.getElementById("btn-copy-link").onclick = async () => {
@@ -268,7 +447,7 @@
       try {
         await navigator.clipboard.writeText(inviteUrl);
         btn.textContent = "Copied!";
-        setTimeout(() => { btn.textContent = "Copy Invite Link"; }, 1800);
+        setTimeout(() => { btn.textContent = "Copy Link"; }, 1800);
       } catch {
         prompt("Copy invite link:", inviteUrl);
       }
@@ -286,14 +465,16 @@
       try {
         roomCode = genCode();
         isHost = true;
-        const roundProducts = await loadProducts();
 
         await set(ref(db, `rooms/${roomCode}`), {
           host: playerId,
           status: "lobby",
           round: 0,
           revealed: false,
-          products: roundProducts,
+          timerSec: 20,
+          infinite: false,
+          roundEndsAt: 0,
+          products: [],
           players: {
             [playerId]: { name: playerName, score: 0, guess: null }
           }
@@ -333,14 +514,55 @@
       }
     };
 
+    function renderLeaderboard(ulId, players) {
+      const sorted = Object.values(players || {}).sort((a, b) => (b.score || 0) - (a.score || 0));
+      const ul = document.getElementById(ulId);
+      ul.innerHTML = "";
+      sorted.forEach((p, idx) => {
+        const li = document.createElement("li");
+        li.className = "player-item";
+        li.innerHTML = `<span>#${idx + 1} ${p.name}</span><span>${p.score || 0} pts</span>`;
+        ul.appendChild(li);
+      });
+    }
+
+    function updateTimerUI(data) {
+      stopTimer();
+      const el = document.getElementById("timer-display");
+      if (data.revealed || !data.roundEndsAt) {
+        el.textContent = "DONE";
+        el.classList.remove("urgent");
+        return;
+      }
+
+      const tick = () => {
+        const left = Math.max(0, Math.ceil((data.roundEndsAt - Date.now()) / 1000));
+        el.textContent = `${left}s`;
+        el.classList.toggle("urgent", left <= 5);
+        if (left <= 0) {
+          stopTimer();
+          if (isHost && !data.revealed && !autoRevealing) {
+            autoRevealing = true;
+            calculateAndReveal(data).finally(() => { autoRevealing = false; });
+          }
+        }
+      };
+      tick();
+      timerInterval = setInterval(tick, 250);
+    }
+
     function listenToRoom() {
-      onValue(ref(db, `rooms/${roomCode}`), (snap) => {
+      if (activeRoomRef) off(activeRoomRef);
+      activeRoomRef = ref(db, `rooms/${roomCode}`);
+
+      onValue(activeRoomRef, (snap) => {
         if (!snap.exists()) return;
         const data = snap.val();
         currentRoomData = data;
         const players = data.players || {};
 
         if (data.status === "lobby") {
+          stopTimer();
           showScreen("lobby");
           document.getElementById("display-room-code").textContent = roomCode;
           const ul = document.getElementById("lobby-players");
@@ -351,17 +573,24 @@
             li.innerHTML = `<span>${p.name}</span><span>${pid === data.host ? "Host" : "Ready"}</span>`;
             ul.appendChild(li);
           });
-          document.getElementById("btn-start-game").classList.toggle("hidden", !isHost);
+          document.getElementById("host-settings").classList.toggle("hidden", !isHost);
           document.getElementById("lobby-wait-msg").classList.toggle("hidden", isHost);
         }
 
         if (data.status === "playing") {
           showScreen("game");
-          const prod = data.products[data.round];
-          document.getElementById("round-info").textContent = `Round ${data.round + 1} / ${data.products.length}`;
+          const products = data.products || [];
+          const prod = products[data.round % products.length];
+          document.getElementById("round-info").textContent = data.infinite
+            ? `Round ${data.round + 1} / ∞`
+            : `Round ${data.round + 1} / ${products.length}`;
           document.getElementById("room-code-mini").textContent = roomCode;
-          document.getElementById("product-img").src = prod.image;
+          document.getElementById("product-cat").textContent = prod.category || "casnice";
+          document.getElementById("product-img").src = prod.image || "";
           document.getElementById("product-title").textContent = prod.title;
+
+          renderLeaderboard("live-leaderboard", players);
+          updateTimerUI(data);
 
           const myGuess = players[playerId]?.guess;
           const everyoneGuessed = Object.values(players).every(p => p.guess !== null && p.guess !== undefined);
@@ -375,16 +604,22 @@
             const resUl = document.getElementById("round-results");
             resUl.innerHTML = "";
             Object.values(players).forEach(p => {
-              const diff = Math.abs(p.guess - prod.price);
               const li = document.createElement("li");
               li.className = "player-item";
-              li.innerHTML = `<span>${p.name} (${p.guess})</span><span>±${diff} | ${p.score} pts</span>`;
+              if (p.guess === null || p.guess === undefined) {
+                li.innerHTML = `<span>${p.name} (AFK)</span><span>0 pts</span>`;
+              } else {
+                const diff = Math.abs(p.guess - prod.price);
+                li.innerHTML = `<span>${p.name} (${p.guess})</span><span>±${diff} | ${p.score || 0} pts</span>`;
+              }
               resUl.appendChild(li);
             });
 
             const btnNext = document.getElementById("btn-next-round");
+            const btnEnd = document.getElementById("btn-end-now");
             btnNext.classList.toggle("hidden", !isHost);
-            btnNext.textContent = (data.round + 1 < data.products.length) ? "Next Round" : "Leaderboard";
+            btnEnd.classList.toggle("hidden", !isHost);
+            btnNext.textContent = (!data.infinite && data.round + 1 >= products.length) ? "Leaderboard" : "Next Round";
           } else {
             document.getElementById("reveal-box").classList.add("hidden");
             if (myGuess !== null && myGuess !== undefined) {
@@ -395,27 +630,49 @@
               document.getElementById("guess-status").classList.add("hidden");
             }
 
-            if (isHost && everyoneGuessed) calculateAndReveal(data);
+            if (isHost && everyoneGuessed && !autoRevealing) {
+              autoRevealing = true;
+              calculateAndReveal(data).finally(() => { autoRevealing = false; });
+            }
           }
         }
 
         if (data.status === "ended") {
+          stopTimer();
           showScreen("end");
-          const sorted = Object.values(players).sort((a, b) => b.score - a.score);
-          const ul = document.getElementById("final-leaderboard");
-          ul.innerHTML = "";
-          sorted.forEach((p, idx) => {
-            const li = document.createElement("li");
-            li.className = "player-item";
-            li.innerHTML = `<span>#${idx + 1} ${p.name}</span><span>${p.score} pts</span>`;
-            ul.appendChild(li);
-          });
+          renderLeaderboard("final-leaderboard", players);
+          document.getElementById("btn-replay").classList.toggle("hidden", !isHost);
         }
       });
     }
 
     document.getElementById("btn-start-game").onclick = async () => {
-      await update(ref(db, `rooms/${roomCode}`), { status: "playing", round: 0, revealed: false });
+      const selectedCats = [...document.querySelectorAll(".cat-cb:checked")].map(cb => cb.value);
+      if (selectedCats.length === 0) { alert("Alege măcar o categorie!"); return; }
+
+      const infinite = document.getElementById("setting-infinite").checked;
+      const flash = document.getElementById("setting-flash").checked;
+      const numRounds = Math.max(1, parseInt(document.getElementById("setting-rounds").value, 10) || 5);
+      const timerSec = flash ? 5 : Math.max(5, parseInt(document.getElementById("setting-timer").value, 10) || 20);
+
+      const pool = await loadAllProducts(selectedCats);
+      const chosenProducts = infinite ? pool : pool.slice(0, Math.min(numRounds, pool.length));
+
+      const updates = {
+        status: "playing",
+        round: 0,
+        revealed: false,
+        infinite,
+        timerSec,
+        roundEndsAt: Date.now() + timerSec * 1000,
+        products: chosenProducts
+      };
+      Object.keys(currentRoomData.players || {}).forEach(pid => {
+        updates[`players/${pid}/score`] = 0;
+        updates[`players/${pid}/guess`] = null;
+      });
+
+      await update(ref(db, `rooms/${roomCode}`), updates);
     };
 
     document.getElementById("btn-lock-guess").onclick = async () => {
@@ -426,32 +683,49 @@
     };
 
     async function calculateAndReveal(data) {
-      const prod = data.products[data.round];
-      const updates = { revealed: true };
-      Object.entries(data.players).forEach(([pid, p]) => {
-        const diff = Math.abs(p.guess - prod.price);
-        const ratio = Math.min(diff / prod.price, 1);
-        const points = Math.round(1000 * (1 - ratio));
-        updates[`players/${pid}/score`] = (p.score || 0) + points;
+      const prod = data.products[data.round % data.products.length];
+      const updates = { revealed: true, roundEndsAt: 0 };
+      Object.entries(data.players || {}).forEach(([pid, p]) => {
+        if (p.guess !== null && p.guess !== undefined) {
+          const diff = Math.abs(p.guess - prod.price);
+          const ratio = Math.min(diff / Math.max(prod.price, 1), 1);
+          const points = Math.round(1000 * (1 - ratio));
+          updates[`players/${pid}/score`] = (p.score || 0) + points;
+        }
       });
       await update(ref(db, `rooms/${roomCode}`), updates);
     }
 
     document.getElementById("btn-next-round").onclick = async () => {
       const nextRound = currentRoomData.round + 1;
-      if (nextRound >= currentRoomData.products.length) {
-        await update(ref(db, `rooms/${roomCode}`), { status: "ended" });
+      if (!currentRoomData.infinite && nextRound >= currentRoomData.products.length) {
+        await update(ref(db, `rooms/${roomCode}`), { status: "ended", roundEndsAt: 0 });
       } else {
-        const updates = { round: nextRound, revealed: false };
-        Object.keys(currentRoomData.players).forEach(pid => {
+        const timerSec = currentRoomData.timerSec || 20;
+        const updates = {
+          round: nextRound,
+          revealed: false,
+          roundEndsAt: Date.now() + timerSec * 1000
+        };
+        Object.keys(currentRoomData.players || {}).forEach(pid => {
           updates[`players/${pid}/guess`] = null;
         });
         await update(ref(db, `rooms/${roomCode}`), updates);
       }
     };
 
-    document.getElementById("btn-play-again").onclick = () => {
-      window.location.href = window.location.origin + window.location.pathname;
+    document.getElementById("btn-end-now").onclick = async () => {
+      await update(ref(db, `rooms/${roomCode}`), { status: "ended", roundEndsAt: 0 });
+    };
+
+    // REPLAY cu aceiași oameni (îi întoarce pe toți în lobby cu scor 0)
+    document.getElementById("btn-replay").onclick = async () => {
+      const updates = { status: "lobby", round: 0, revealed: false, roundEndsAt: 0 };
+      Object.keys(currentRoomData.players || {}).forEach(pid => {
+        updates[`players/${pid}/score`] = 0;
+        updates[`players/${pid}/guess`] = null;
+      });
+      await update(ref(db, `rooms/${roomCode}`), updates);
     };
   </script>
 </body>
