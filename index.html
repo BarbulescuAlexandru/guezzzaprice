@@ -249,7 +249,7 @@
 
     async function loadProducts() {
       try {
-        const snap = await get(ref(db, "products"));
+       const snap = await get(ref(db, "/"));
         if (snap.exists()) {
           const val = snap.val();
           const list = Array.isArray(val) ? val.filter(Boolean) : Object.values(val);
