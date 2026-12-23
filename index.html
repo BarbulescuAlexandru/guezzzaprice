@@ -169,18 +169,6 @@
       background: linear-gradient(90deg, #ef4444, #f97316);
     }
 
-    .cat-tag {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: #38bdf8;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 999px;
-      letter-spacing: 0.6px;
-    }
     .cats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -424,14 +412,13 @@
       </div>
       <div class="timer-bar-wrap"><div id="timer-bar" class="timer-bar"></div></div>
 
-      <span id="product-cat" class="cat-tag">casnice</span>
       <div class="product-img-wrap">
         <img id="product-img" class="product-img" referrerpolicy="no-referrer" src="" alt="Product" />
       </div>
       <p id="product-title" class="product-title"></p>
 
       <div id="guess-box">
-        <label for="guess-input">Your guess (RON)</label>
+        <label id="guess-label" for="guess-input">Your guess (RON)</label>
         <input id="guess-input" type="number" inputmode="decimal" placeholder="199" />
         <button id="btn-lock-guess" class="btn-primary">Submit Guess</button>
       </div>
@@ -542,6 +529,11 @@
       const t = (item.title || "").toLowerCase();
       if (t.includes("casti") || t.includes("scaun gaming") || t.includes("mouse") || t.includes("airpods")) return "tech";
       return "casnice";
+    }
+
+    function getCurrency(item) {
+      const eurCats = ["chirii_cluj", "lux", "chiloti", "sosete"];
+      return eurCats.includes(item?.category) ? "EUR" : "RON";
     }
 
     const urlRoom = new URLSearchParams(window.location.search).get("room");
@@ -800,11 +792,14 @@
           showScreen("game");
           const products = data.products || [];
           const prod = products[data.round % products.length];
+          const currency = getCurrency(prod);
+
           document.getElementById("round-info").textContent = data.infinite
             ? `Round ${data.round + 1} / ∞`
             : `Round ${data.round + 1} / ${products.length}`;
           document.getElementById("room-code-mini").textContent = roomCode;
-          document.getElementById("product-cat").textContent = prod.category || "casnice";
+          document.getElementById("guess-label").textContent = `Your guess (${currency})`;
+
           const imgEl = document.getElementById("product-img");
           imgEl.src = prod.image || "";
           if (lastRenderedRound !== data.round) {
@@ -825,7 +820,7 @@
             document.getElementById("guess-box").classList.add("hidden");
             document.getElementById("guess-status").classList.add("hidden");
             document.getElementById("reveal-box").classList.remove("hidden");
-            document.getElementById("real-price-text").textContent = `${prod.price} RON`;
+            document.getElementById("real-price-text").textContent = `${prod.price} ${currency}`;
 
             const resUl = document.getElementById("round-results");
             resUl.innerHTML = "";
