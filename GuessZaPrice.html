@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GuezzZaPrice</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+    .app {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    h1 { text-align: center; font-size: 1.8rem; color: #38bdf8; margin-bottom: 4px; }
+    .subtitle { text-align: center; font-size: 0.9rem; color: #94a3b8; margin-bottom: 8px; }
+    label { display: block; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 6px; margin-top: 12px; }
+    input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 1rem;
+      outline: none;
+    }
+    input:focus { border-color: #38bdf8; }
+    button {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: transform 0.1s;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary { background: #38bdf8; color: #0f172a; }
+    .btn-secondary { background: #334155; color: #f8fafc; }
+    .btn-success { background: #22c55e; color: #0f172a; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .hidden { display: none !important; }
+
+    .room-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .room-code { color: #38bdf8; letter-spacing: 2px; font-size: 1.2rem; }
+    .player-list { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .player-item {
+      display: flex;
+      justify-content: space-between;
+      background: #0f172a;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .product-img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 12px;
+      padding: 8px;
+      margin: 12px 0;
+    }
+    .product-title { font-size: 1.05rem; font-weight: 600; line-height: 1.4; }
+    .real-price {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #22c55e;
+      margin: 12px 0;
+    }
+    .status { text-align: center; color: #94a3b8; font-size: 0.9rem; margin-top: 8px; }
+    .error-msg {
+      background: #450a0a;
+      border: 1px solid #ef4444;
+      color: #fecaca;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div>
+      <h1>GuezzZaPrice</h1>
+      <p class="subtitle">Real-time price guessing</p>
+    </div>
+
+    <!-- HOME -->
+    <div id="screen-home" class="card">
+      <label for="player-name">Username</label>
+      <input id="player-name" type="text" placeholder="Enter name" maxlength="16" />
+
+      <button id="btn-create" class="btn-primary">Create Room</button>
+
+      <label for="room-input">Room Code</label>
+      <input id="room-input" type="text" placeholder="ABCD" maxlength="4" style="text-transform: uppercase;" />
+      <button id="btn-join" class="btn-secondary">Join Room</button>
+
+      <div id="error-box" class="error-msg hidden"></div>
+    </div>
+
+    <!-- LOBBY -->
+    <div id="screen-lobby" class="card hidden">
+      <div class="room-badge">
+        <span>Room Code</span>
+        <span id="display-room-code" class="room-code">----</span>
+      </div>
+      <ul id="lobby-players" class="player-list"></ul>
+      <button id="btn-start-game" class="btn-success hidden">Start Game</button>
+      <p id="lobby-wait-msg" class="status hidden">Waiting for host...</p>
+    </div>
+
+    <!-- GAME -->
+    <div id="screen-game" class="card hidden">
+      <div class="room-badge">
+        <span id="round-info">Round 1 / 5</span>
+        <span id="room-code-mini" class="room-code">----</span>
+      </div>
+
+      <img id="product-img" class="product-img" src="" alt="Product" />
+      <p id="product-title" class="product-title"></p>
+
+      <div id="guess-box">
+        <label for="guess-input">Your guess (RON)</label>
+        <input id="guess-input" type="number" inputmode="decimal" placeholder="199" />
+        <button id="btn-lock-guess" class="btn-primary">Submit Guess</button>
+      </div>
+      <p id="guess-status" class="status hidden">Locked in. Waiting for others...</p>
+
+      <div id="reveal-box" class="hidden">
+        <div class="real-price" id="real-price-text">0 RON</div>
+        <ul id="round-results" class="player-list"></ul>
+        <button id="btn-next-round" class="btn-success hidden">Next Round</button>
+      </div>
+    </div>
+
+    <!-- END -->
+    <div id="screen-end" class="card hidden">
+      <h2 style="text-align:center; margin-bottom:12px;">Leaderboard</h2>
+      <ul id="final-leaderboard" class="player-list"></ul>
+      <button id="btn-play-again" class="btn-primary">Back to Menu</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, get, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCugut1mKPBwCVjEoNQ2SlTAMMBHtbd1CU",
+      authDomain: "guezzzaprice.firebaseapp.com",
+      databaseURL: "https://guezzzaprice-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "guezzzaprice",
+      storageBucket: "guezzzaprice.firebasestorage.app",
+      messagingSenderId: "59191694697",
+      appId: "1:59191694697:web:1cb91ecc9267239a8999f8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const SAMPLE_PRODUCTS = [
+      {
+        title: "Philips Series 2200 Automatic Espresso Machine, 15 bar, Black",
+        price: 1499,
+        image: "https://via.placeholder.com/400x300/ffffff/0f172a?text=Philips+Espresso"
+      },
+      {
+        title: "Apple AirPods Pro (2nd Generation)",
+        price: 1149,
+        image: "https://via.placeholder.com/400x300/ffffff/0f172a?text=AirPods+Pro+2"
+      },
+      {
+        title: "Ninja Air Fryer MAX, 5.2L",
+        price: 699,
+        image: "https://via.placeholder.com/400x300/ffffff/0f172a?text=Ninja+Air+Fryer"
+      },
+      {
+        title: "Ergonomic Gaming Chair, Black/Red",
+        price: 549,
+        image: "https://via.placeholder.com/400x300/ffffff/0f172a?text=Gaming+Chair"
+      },
+      {
+        title: "Logitech G502 HERO Gaming Mouse, 25,600 DPI",
+        price: 229,
+        image: "https://via.placeholder.com/400x300/ffffff/0f172a?text=Logitech+G502"
+      }
+    ];
+
+    let roomCode = null;
+    let playerId = "p_" + Math.random().toString(36).substring(2, 9);
+    let playerName = "";
+    let isHost = false;
+    let currentRoomData = null;
+
+    const screens = {
+      home: document.getElementById("screen-home"),
+      lobby: document.getElementById("screen-lobby"),
+      game: document.getElementById("screen-game"),
+      end: document.getElementById("screen-end")
+    };
+
+    const errorBox = document.getElementById("error-box");
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.remove("hidden");
+    }
+    function clearError() {
+      errorBox.classList.add("hidden");
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach(s => s.classList.add("hidden"));
+      screens[name].classList.remove("hidden");
+    }
+
+    function genCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+      let code = "";
+      for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      return code;
+    }
+
+    function getName() {
+      const name = document.getElementById("player-name").value.trim();
+      if (!name) { showError("Please enter a username."); return null; }
+      return name;
+    }
+
+    document.getElementById("btn-create").onclick = async () => {
+      clearError();
+      playerName = getName();
+      if (!playerName) return;
+
+      const btn = document.getElementById("btn-create");
+      btn.disabled = true;
+      btn.textContent = "Creating...";
+
+      try {
+        roomCode = genCode();
+        isHost = true;
+
+        await set(ref(db, `rooms/${roomCode}`), {
+          host: playerId,
+          status: "lobby",
+          round: 0,
+          revealed: false,
+          products: SAMPLE_PRODUCTS,
+          players: {
+            [playerId]: { name: playerName, score: 0, guess: null }
+          }
+        });
+
+        listenToRoom();
+      } catch (err) {
+        showError("Error: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create Room";
+      }
+    };
+
+    document.getElementById("btn-join").onclick = async () => {
+      clearError();
+      playerName = getName();
+      if (!playerName) return;
+
+      const code = document.getElementById("room-input").value.trim().toUpperCase();
+      if (code.length !== 4) { showError("Room code must be 4 letters."); return; }
+
+      try {
+        const snap = await get(ref(db, `rooms/${code}`));
+        if (!snap.exists()) { showError("Room not found."); return; }
+
+        roomCode = code;
+        isHost = false;
+
+        await set(ref(db, `rooms/${roomCode}/players/${playerId}`), {
+          name: playerName, score: 0, guess: null
+        });
+
+        listenToRoom();
+      } catch (err) {
+        showError("Error: " + err.message);
+      }
+    };
+
+    function listenToRoom() {
+      onValue(ref(db, `rooms/${roomCode}`), (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.val();
+        currentRoomData = data;
+        const players = data.players || {};
+
+        if (data.status === "lobby") {
+          showScreen("lobby");
+          document.getElementById("display-room-code").textContent = roomCode;
+          const ul = document.getElementById("lobby-players");
+          ul.innerHTML = "";
+          Object.entries(players).forEach(([pid, p]) => {
+            const li = document.createElement("li");
+            li.className = "player-item";
+            li.innerHTML = `<span>${p.name}</span><span>${pid === data.host ? "Host" : "Ready"}</span>`;
+            ul.appendChild(li);
+          });
+          document.getElementById("btn-start-game").classList.toggle("hidden", !isHost);
+          document.getElementById("lobby-wait-msg").classList.toggle("hidden", isHost);
+        }
+
+        if (data.status === "playing") {
+          showScreen("game");
+          const prod = data.products[data.round];
+          document.getElementById("round-info").textContent = `Round ${data.round + 1} / ${data.products.length}`;
+          document.getElementById("room-code-mini").textContent = roomCode;
+          document.getElementById("product-img").src = prod.image;
+          document.getElementById("product-title").textContent = prod.title;
+
+          const myGuess = players[playerId]?.guess;
+          const everyoneGuessed = Object.values(players).every(p => p.guess !== null && p.guess !== undefined);
+
+          if (data.revealed) {
+            document.getElementById("guess-box").classList.add("hidden");
+            document.getElementById("guess-status").classList.add("hidden");
+            document.getElementById("reveal-box").classList.remove("hidden");
+            document.getElementById("real-price-text").textContent = `${prod.price} RON`;
+
+            const resUl = document.getElementById("round-results");
+            resUl.innerHTML = "";
+            Object.values(players).forEach(p => {
+              const diff = Math.abs(p.guess - prod.price);
+              const li = document.createElement("li");
+              li.className = "player-item";
+              li.innerHTML = `<span>${p.name} (${p.guess})</span><span>±${diff} | ${p.score} pts</span>`;
+              resUl.appendChild(li);
+            });
+
+            const btnNext = document.getElementById("btn-next-round");
+            btnNext.classList.toggle("hidden", !isHost);
+            btnNext.textContent = (data.round + 1 < data.products.length) ? "Next Round" : "Leaderboard";
+          } else {
+            document.getElementById("reveal-box").classList.add("hidden");
+            if (myGuess !== null && myGuess !== undefined) {
+              document.getElementById("guess-box").classList.add("hidden");
+              document.getElementById("guess-status").classList.remove("hidden");
+            } else {
+              document.getElementById("guess-box").classList.remove("hidden");
+              document.getElementById("guess-status").classList.add("hidden");
+            }
+
+            if (isHost && everyoneGuessed) {
+              calculateAndReveal(data);
+            }
+          }
+        }
+
+        if (data.status === "ended") {
+          showScreen("end");
+          const sorted = Object.values(players).sort((a, b) => b.score - a.score);
+          const ul = document.getElementById("final-leaderboard");
+          ul.innerHTML = "";
+          sorted.forEach((p, idx) => {
+            const li = document.createElement("li");
+            li.className = "player-item";
+            li.innerHTML = `<span>#${idx + 1} ${p.name}</span><span>${p.score} pts</span>`;
+            ul.appendChild(li);
+          });
+        }
+      });
+    }
+
+    document.getElementById("btn-start-game").onclick = async () => {
+      await update(ref(db, `rooms/${roomCode}`), { status: "playing", round: 0, revealed: false });
+    };
+
+    document.getElementById("btn-lock-guess").onclick = async () => {
+      const val = parseFloat(document.getElementById("guess-input").value);
+      if (isNaN(val) || val < 0) return;
+      await update(ref(db, `rooms/${roomCode}/players/${playerId}`), { guess: val });
+      document.getElementById("guess-input").value = "";
+    };
+
+    async function calculateAndReveal(data) {
+      const prod = data.products[data.round];
+      const updates = { revealed: true };
+      Object.entries(data.players).forEach(([pid, p]) => {
+        const diff = Math.abs(p.guess - prod.price);
+        const ratio = Math.min(diff / prod.price, 1);
+        const points = Math.round(1000 * (1 - ratio));
+        updates[`players/${pid}/score`] = (p.score || 0) + points;
+      });
+      await update(ref(db, `rooms/${roomCode}`), updates);
+    }
+
+    document.getElementById("btn-next-round").onclick = async () => {
+      const nextRound = currentRoomData.round + 1;
+      if (nextRound >= currentRoomData.products.length) {
+        await update(ref(db, `rooms/${roomCode}`), { status: "ended" });
+      } else {
+        const updates = { round: nextRound, revealed: false };
+        Object.keys(currentRoomData.players).forEach(pid => {
+          updates[`players/${pid}/guess`] = null;
+        });
+        await update(ref(db, `rooms/${roomCode}`), updates);
+      }
+    };
+
+    document.getElementById("btn-play-again").onclick = () => location.reload();
+  </script>
+</body>
+</html>
